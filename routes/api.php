@@ -18,16 +18,22 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// Province: wajib login
+// Wilayah: wajib login (auth:api)
 Route::middleware('auth:api')->group(function () {
-    // Semua user yang login boleh membaca
-    Route::apiResource('provinces', ProvinceController::class)
-        ->only(['index', 'show']);
+    Route::apiResource('provinces', ProvinceController::class)->only(['index', 'show']);
+    Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
+    Route::apiResource('cities', CityController::class)->only(['index', 'show']);
+    Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
+    Route::apiResource('districts', DistrictController::class)->only(['index', 'show']);
 
-    // Hanya admin yang boleh menulis
     Route::apiResource('provinces', ProvinceController::class)
         ->except(['index', 'show'])
         ->middleware('can:manage-provinces');
+
+    Route::middleware('can:manage-regions')->group(function () {
+        Route::apiResource('cities', CityController::class)->except(['index', 'show']);
+        Route::apiResource('districts', DistrictController::class)->except(['index', 'show']);
+    });
 });
 
 // City & District (dari Tugas 1 & 2)
