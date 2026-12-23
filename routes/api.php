@@ -34,6 +34,11 @@ Route::middleware('auth:api')->group(function () {
         Route::apiResource('cities', CityController::class)->except(['index', 'show']);
         Route::apiResource('districts', DistrictController::class)->except(['index', 'show']);
     });
+
+    Route::middleware('can:restore-regions')->group(function () {
+        Route::post('cities/{id}/restore', [CityController::class, 'restore']);
+        Route::post('districts/{id}/restore', [DistrictController::class, 'restore']);
+    });
 });
 
 // City & District (dari Tugas 1 & 2)
