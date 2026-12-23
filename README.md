@@ -37,6 +37,29 @@ Semua endpoint diawali `/api` dengan header `Accept: application/json`.
 | `PATCH` | `/api/districts/{district}` | Ubah sebagian data kecamatan | `200` / `422` |
 | `DELETE` | `/api/districts/{district}` | Hapus kecamatan (soft delete) | `204` |
 
+## Tugas 3: JWT dan Hak Akses
+
+### Tabel Hak Akses
+| Endpoint | Tanpa Token | `user` | `operator` | `admin` |
+| :--- | :---: | :---: | :---: | :---: |
+| `GET` semua `provinces`, `cities`, `districts` | `401` | `200` | `200` | `200` |
+| `POST`, `PUT`, `PATCH`, `DELETE /api/provinces` | `401` | `403` | `403` | Diizinkan |
+| `POST`, `PUT`, `PATCH`, `DELETE /api/cities` & `/api/districts` | `401` | `403` | Diizinkan | Diizinkan |
+| `POST /api/cities/{id}/restore` & `/api/districts/{id}/restore` | `401` | `403` | `403` | Diizinkan |
+
+### Contoh Respons Restore Berhasil (`200 OK`)
+```json
+{
+    "data": {
+        "id": 5,
+        "province_id": 1,
+        "code": "99.99",
+        "name": "Kota Uji",
+        "created_at": "...",
+        "updated_at": "..."
+    }
+}
+
 ## Cara Menjalankan Project
 ```bash
 composer install
