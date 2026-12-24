@@ -59,6 +59,7 @@ Semua endpoint diawali `/api` dengan header `Accept: application/json`.
         "updated_at": "..."
     }
 }
+```
 
 ## Cara Menjalankan Project
 ```bash
