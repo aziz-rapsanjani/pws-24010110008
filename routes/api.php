@@ -6,7 +6,6 @@ use App\Http\Controllers\Api\DistrictController;
 use App\Http\Controllers\Api\ProvinceController;
 use Illuminate\Support\Facades\Route;
 
-// Autentikasi
 Route::prefix('auth')->group(function () {
     Route::post('login', [AuthController::class, 'login'])
         ->middleware('throttle:5,1');
@@ -18,7 +17,7 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// Wilayah: wajib login (auth:api)
+// Semua endpoint wilayah wajib login (auth:api)
 Route::middleware('auth:api')->group(function () {
     Route::apiResource('provinces', ProvinceController::class)->only(['index', 'show']);
     Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
@@ -40,10 +39,3 @@ Route::middleware('auth:api')->group(function () {
         Route::post('districts/{id}/restore', [DistrictController::class, 'restore']);
     });
 });
-
-// City & District (dari Tugas 1 & 2)
-Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
-Route::apiResource('cities', CityController::class);
-
-Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
-Route::apiResource('districts', DistrictController::class);
